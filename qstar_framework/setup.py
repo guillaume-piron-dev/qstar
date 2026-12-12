@@ -74,14 +74,12 @@ setup(
         # Utilitaires
         "pyyaml",
         "rich",
-
-        # Optionnel - JAX / TF (⚠️ ordre important pour éviter conflits)
-        "jax",
-        "ml_dtypes==0.2.0",
-        "tensorflow==2.15.0",
-        "tensorboard==2.15.2",
-        "keras==2.15.0"
     ],
+    extras_require={
+        # Optionnel : versions sans faille connue (Keras >= 3.15)
+        "jax": ["jax"],
+        "tf": ["tensorflow>=2.20", "keras>=3.15.0", "tensorboard"],
+    },
     entry_points={
         "console_scripts": [
             "qstar=qstar_cli:main"
